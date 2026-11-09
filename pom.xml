@@ -15,7 +15,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- 为什么：7 个无源码预置构件的 class 为 major 65，构建/运行 JDK 已切到 21，编译目标需与之对齐 —— 干什么：以 release=21 一次性约束源码级别、字节码目标与 JDK API 签名 -->
         <maven.compiler.release>21</maven.compiler.release>
-        <spring-boot.version>4.0.6</spring-boot.version>
+        <spring-boot.version>4.0.8</spring-boot.version>
         <!-- 为什么：Lombok 1.18.30 发布于 JDK 21 之前，在 JDK 21 的 javac 下注解处理器静默失效；1.18.34 起官方支持 JDK 8~21 全基线 —— 干什么：固定 lombok 版本保证 JDK 8 与 JDK 21 下注解处理均生效 -->
         <lombok.version>1.18.34</lombok.version>
         <!-- 为什么：统一返回体携带 @Schema 注解供 Swagger/Knife4j 文档展示，starter 只需注解 API 本身，不应把文档 UI 传递给消费方 —— 干什么：仅依赖 swagger-annotations，不引入 knife4j/springdoc UI -->
