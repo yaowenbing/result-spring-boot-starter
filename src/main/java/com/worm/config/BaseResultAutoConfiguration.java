@@ -32,7 +32,7 @@ public class BaseResultAutoConfiguration {
 
     /**
      * 国际化消息源提供者（可选 Bean）。
-     *
+     * <p>
      * 为什么：MessageSource 在无 Web 环境或精简容器中可能缺失，字段注入（@Resource）会因 Bean 不存在导致容器启动失败
      * —— 干什么：经 ObjectProvider 构造注入，缺失时 BaseResultHandler 内部退化为不使用国际化
      */
@@ -61,7 +61,8 @@ public class BaseResultAutoConfiguration {
      */
     @Bean // Spring 注解，标识这是一个 Bean 定义方法
     @ConditionalOnMissingBean(BaseResultHandler.class) // 当容器中不存在 BaseResultHandler 时生效
-    @ConditionalOnProperty(prefix = "worm.result", name = "enable-unified-result", havingValue = "true", matchIfMissing = true) // 当配置项为 true 或不存在时生效
+    @ConditionalOnProperty(prefix = "worm.result", name = "enable-unified-result", havingValue = "true", matchIfMissing = true)
+    // 当配置项为 true 或不存在时生效
     public BaseResultHandler unifiedResultHandler() {
         // 创建并返回统一返回结果处理器，传入配置属性与消息源提供者
         return new BaseResultHandler(baseResultProperties, messageSourceProvider);
@@ -79,7 +80,8 @@ public class BaseResultAutoConfiguration {
      */
     @Bean // Spring 注解，标识这是一个 Bean 定义方法
     @ConditionalOnMissingBean(BaseExceptionHandler.class) // 当容器中不存在 BaseExceptionHandler 时生效
-    @ConditionalOnProperty(prefix = "worm.result", name = "enable-unified-exception", havingValue = "true", matchIfMissing = true) // 当配置项为 true 或不存在时生效
+    @ConditionalOnProperty(prefix = "worm.result", name = "enable-unified-exception", havingValue = "true", matchIfMissing = true)
+    // 当配置项为 true 或不存在时生效
     public BaseExceptionHandler unifiedExceptionHandler() {
         // 创建并返回全局异常处理器
         return new BaseExceptionHandler();
