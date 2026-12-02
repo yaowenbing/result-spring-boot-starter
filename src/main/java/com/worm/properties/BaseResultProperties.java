@@ -42,4 +42,11 @@ public class BaseResultProperties {
      * 可通过配置 worm.result.enable-unified-exception=false 关闭
      */
     private boolean enableUnifiedException = true; // 启用统一异常处理开关，默认为 true
+
+    /**
+     * 是否启用全局 SafeLong 序列化
+     * 默认值: true（启用）
+     * 可通过配置 worm.result.enable-safe-long=false 关闭
+     */
+    private boolean enableSafeLong = true; // 启用全局 SafeLong 序列化开关，默认为 true
 }

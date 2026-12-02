@@ -64,6 +64,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-autoconfigure</artifactId>
         </dependency>
+        <!-- 为什么：JsonMapperBuilderCustomizer 位于 spring-boot-jackson，而 spring-boot-autoconfigure 并不传递依赖它，不显式声明会导致编译失败 —— 干什么：引入 spring-boot-jackson（Spring Boot 4 的 Jackson 3 自动配置），版本由 spring-boot-dependencies 托管 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-jackson</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
@@ -72,6 +77,11 @@
         <!-- String 类型返回值与 writeJson 需要 JSON 序列化，版本由 Spring Boot BOM 统一管理 -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <!-- 为什么：全局 SafeLong 序列化器要基于 Jackson 3 API（tools.jackson.*）实现，而既有 Jackson 2 仍被 writeJson 等代码使用，两者 groupId 不同可并存 —— 干什么：增补 Jackson 3 databind，版本由 spring-boot-dependencies 4.0.8 托管，不写内联版本 -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
         <!-- 统一返回体模型注解（@Schema），供 Swagger / Knife4j 文档展示 -->
